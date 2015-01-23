@@ -16,7 +16,7 @@ A very basic example script would look like this:
 You can override basic functions like update, instantiate ect, and the game engine will call them at the appropriate time. These are just the entry points, though. Feel free to define any function you like. Just bind a lambda to a variable:
 
 ```scheme
-(let foo				// Functions are just variables you can call.
+(let foo					// Functions are just variables you can call.
 	(fn(x) (* x x)))		// This returns x^2. All operators are prefix.
 ```
 
