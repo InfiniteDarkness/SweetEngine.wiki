@@ -1,0 +1,23 @@
+This is our neat little scripting language. It's a lisp, so it might seem a little alien to some of you, but it's actually a really simple and fun language.
+
+A very basic example script would look like this:
+
+```scheme
+(let update 
+	(fn() (print "update" newline)
+
+(let instantiate
+	(fn() (print "instantiate\n")))
+
+(let fixedUpdate
+	(fn() (println "fixed update")))
+```
+
+You can override basic functions like update, instantiate ect, and the game engine will call them at the appropriate time. These are just the entry points, though. Feel free to define any function you like. Just bind a lambda to a variable:
+
+```scheme
+(let foo				// Functions are just variables you can call.
+	(fn(x) (* x x))		// This returns x^2. All operators are prefix.
+```
+
+more to come...
