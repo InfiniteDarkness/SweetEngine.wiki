@@ -17,7 +17,7 @@ You can override basic functions like update, instantiate ect, and the game engi
 
 ```scheme
 (let foo				// Functions are just variables you can call.
-	(fn(x) (* x x))		// This returns x^2. All operators are prefix.
+	(fn(x) (* x x)))		// This returns x^2. All operators are prefix.
 ```
 
 more to come...
