@@ -4,7 +4,7 @@ A very basic example script would look like this:
 
 ```scheme
 (let update 
-	(fn() (print "update" newline)
+	(fn() (print "update" newline)))
 
 (let instantiate
 	(fn() (print "instantiate\n")))
