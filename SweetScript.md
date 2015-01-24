@@ -4,20 +4,24 @@ A very basic example script would look like this:
 
 ```scheme
 (let update 
-	(fn() (print "update" newline)))
+	(fn()
+		(print "update" newline)))
 
 (let instantiate
-	(fn() (print "instantiate\n")))
+	(fn()
+		(print "instantiate\n")))
 
 (let fixedUpdate
-	(fn() (println "fixed update")))
+	(fn()
+		(println "fixed update")))
 ```
 
 You can override basic functions like update, instantiate ect, and the game engine will call them at the appropriate time. These are just the entry points, though. Feel free to define any function you like. Just bind a lambda to a variable:
 
 ```scheme
 (let foo					// Functions are just variables you can call.
-	(fn(x) (* x x)))		// This returns x^2. All operators are prefix.
+	(fn(x)					// This returns x^2. All operators are prefix.
+		(* x x)))		
 ```
 
 If you want to do more than one thing in a function (which is usually the case), you can just do this:
