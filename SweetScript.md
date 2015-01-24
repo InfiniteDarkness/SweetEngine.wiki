@@ -38,3 +38,16 @@ fn bar(some_number: u32) -> u32
 	x
 }
 ```
+
+But what about declaring variables INSIDE the lambda? Well, we can do that, too.
+
+```scheme
+(let bar
+	(fn()
+		(let ((x 4))
+			(set x (+ x x))
+			(* x x)
+		)
+	)
+)
+```
