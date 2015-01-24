@@ -24,7 +24,9 @@ If you want to do more than one thing in a function (which is usually the case),
 
 ```scheme
 (let bar
-	(fn(x) (set x (+ x x)) (* x x)))
+	(fn(x)
+		(set x (+ x x))
+		(* x x)))
 ```
 
 This is roughly equivalent to the following Rust code:
@@ -42,12 +44,10 @@ fn bar(some_number: u32) -> u32
 But what about declaring variables INSIDE the lambda? Well, we can do that, too.
 
 ```scheme
-(let bar
+(let bar				// This function always returns 64. (4 + 4)^2
 	(fn()
-		(let ((x 4))
-			(set x (+ x x))
-			(* x x)
-		)
-	)
-)
+		(let x 4)
+		(set x (+ x x))
+		(* x x)))
 ```
+
