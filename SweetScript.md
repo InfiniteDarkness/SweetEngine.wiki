@@ -61,4 +61,4 @@ Now, you're probably asking, why all the parentheses? Aren't they ugly and unnec
 ("like" ("this" "one," ("for") "example")).
 ```
 
-The thing is, if you quote that list, it's actually perfectly valid lisp. Quoting simply tells the interpreter "Don't evaluate this. It's data, not code". If you want to execute that quoted list later on, you can just ```scheme (eval 'list-name) ``` it (or "(eval (quote list-name))" it, if you prefer to be verbose).
+The thing is, if you quote that list, it's actually perfectly valid lisp. Quoting simply tells the interpreter "Don't evaluate this. It's data, not code". If you want to execute that quoted list later on, you can just ```scheme (eval 'list-name) ``` it (or ```scheme (eval (quote list-name)) ``` it, if you prefer to be verbose).
