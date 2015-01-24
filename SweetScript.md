@@ -20,4 +20,21 @@ You can override basic functions like update, instantiate ect, and the game engi
 	(fn(x) (* x x)))		// This returns x^2. All operators are prefix.
 ```
 
-more to come...
+If you want to do more than one thing in a function (which is usually the case), you can just do this:
+
+```scheme
+(let bar
+	(fn(x) (set x (+ x x)) (* x x)))
+```
+
+This is roughly equivalent to the following Rust code:
+
+```rust
+fn bar(some_number: u32) -> u32
+{
+	let mut x = some_number;
+	x += x;
+	x *= x;
+	x
+}
+```
