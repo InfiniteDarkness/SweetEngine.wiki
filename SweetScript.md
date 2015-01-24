@@ -55,4 +55,10 @@ But what about declaring variables INSIDE the lambda? Well, we can do that, too.
 		(* x x)))
 ```
 
-Now, you're probably asking, why all the parentheses? Aren't they ugly and unnecessary? Well, they actually greatly simplify programming. Lisp is homoiconic. Homoiconicity is a rather complicated concept, but it basically boils down to this: the syntax (the way you write it) and the structure (the way you execute it) are almost identical. Now, how does this help us? Do we even care? Well, yes. We do. Because if you code something in C, it gets translated to assembly and that's it. You can't really change it without recompiling the program. Other programming languages can actually rewrite themselves DURING execution. Lisp takes this a step further, because there really is no difference between code and data. Everything, and I mean EVERYTHING is a list, in the form of an S-expression, ("like" ("this" "one," ("for") "example")).
+Now, you're probably asking, why all the parentheses? Aren't they ugly and unnecessary? Well, they actually greatly simplify programming. Lisp is homoiconic. Homoiconicity is a rather complicated concept, but it basically boils down to this: the syntax (the way you write it) and the structure (the way you execute it) are almost identical. Now, how does this help us? Do we even care? Well, yes. We do. Because if you code something in C, it gets translated to assembly and that's it. You can't really change it without recompiling the program. Other programming languages can actually rewrite themselves DURING execution. Lisp takes this a step further, because there really is no difference between code and data. Everything, and I mean EVERYTHING is a list, in the form of an S-expression, 
+
+```scheme
+("like" ("this" "one," ("for") "example")).
+```
+
+The thing is, if you quote that list, it's actually perfectly valid lisp. Quoting simply tells the interpreter "Don't evaluate this. It's data, not code". If you want to execute that quoted list later on, you can just "(eval 'list-name)" it (or "(eval (quote list-name))" it, if you prefer to be verbose).
