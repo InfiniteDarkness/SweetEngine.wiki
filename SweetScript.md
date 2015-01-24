@@ -23,7 +23,7 @@ You can override basic functions like update, instantiate ect, and the game engi
 If you want to do more than one thing in a function (which is usually the case), you can just do this:
 
 ```scheme
-(let bar
+(let bar					// This function returns (x + x)^2.
 	(fn(x)
 		(set x (+ x x))
 		(* x x)))
@@ -44,7 +44,7 @@ fn bar(some_number: u32) -> u32
 But what about declaring variables INSIDE the lambda? Well, we can do that, too.
 
 ```scheme
-(let bar					// This function always returns 64. (4 + 4)^2
+(let bar					// This function returns (4 + 4)^2.
 	(fn()
 		(let x 4)
 		(set x (+ x x))
