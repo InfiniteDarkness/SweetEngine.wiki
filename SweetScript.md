@@ -44,7 +44,7 @@ fn bar(some_number: u32) -> u32
 But what about declaring variables INSIDE the lambda? Well, we can do that, too.
 
 ```scheme
-(let bar				// This function always returns 64. (4 + 4)^2
+(let bar					// This function always returns 64. (4 + 4)^2
 	(fn()
 		(let x 4)
 		(set x (+ x x))
