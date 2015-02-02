@@ -67,8 +67,6 @@ If you quote that list, it's actually perfectly valid lisp. Quoting simply tells
 The grammar should look something like this:
 
 ```
-# SweetScript Grammar
-
 program				::= { list } 									//	(<foo> <bar> <baz>)
 list 				::= "(" { (atom | list) } ")"   				//	(<nobody> <cares> (<what> (<this>) <is>))
 atom 				::= identifier | data   						//	cdr or 3.14159 or "foobar" or 0xdeadbeef
@@ -76,7 +74,7 @@ atom 				::= identifier | data   						//	cdr or 3.14159 or "foobar" or 0xdeadbe
 identifier			::= primitive | symbol
 primitive 			::= "let"  | "fn"  | "cond"  | "cons"  |
 						"car"  | "cdr" | "delay" | "force" | 
-						"atom" | "eq?" | "quote" | "eval"
+						"eval" | "eq?" | "quote" | "atom?"
 symbol 				::=	<ext_alpha_char> { <ext_alphanum_char> } 	//	These are the "ext": +-.*/<=>!?:$%_&~^
 
 data				::= <decimal_int>   |
