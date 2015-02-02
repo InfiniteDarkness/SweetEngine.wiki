@@ -87,3 +87,5 @@ float 				::= [ "-" ] <1-9> { <0-9> } "." { <1-9> } | "0." { <0-9> }
 string 				::= <double_quote> { <UTF-8_char> } <double_quote>
 quoted-list			::= <single-quote> list
 ```
+
+Macros will probably be added after we finish implementing the core language.
