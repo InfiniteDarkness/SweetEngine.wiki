@@ -62,3 +62,30 @@ Now, you're probably asking, why all the parentheses? Aren't they ugly and unnec
 ```
 
 If you quote that list, it's actually perfectly valid lisp. Quoting simply tells the interpreter "Don't evaluate this. It's data, not code". If you want to execute that quoted list later on, you can just ```(eval 'list-name)``` it (or ```(eval (quote list-name))``` it, if you prefer to be verbose).
+
+
+The grammar should look something like this:
+
+```
+# SweetScript Grammar
+
+program				::= { list } 									//	(<foo> <bar> <baz>)
+list 				::= "(" { (atom | list) } ")"   				//	(<nobody> <cares> (<what> (<this>) <is>))
+atom 				::= identifier | data   						//	cdr or 3.14159 or "foobar" or 0xdeadbeef
+
+identifier			::= primitive | symbol
+primitive 			::= "let"  | "fn"  | "cond"  | "cons"  |
+						"car"  | "cdr" | "delay" | "force" | 
+						"atom" | "eq?" | "quote" | "eval"
+symbol 				::=	<ext_alpha_char> { <ext_alphanum_char> } 	//	These are the "ext": +-.*/<=>!?:$%_&~^
+
+data				::= <decimal_int>   |
+						<hex_int>   	| 
+						<binary_int>	|
+						float   		|
+						string  		|
+						quoted-list
+float 				::= [ "-" ] <1-9> { <0-9> } "." { <1-9> } | "0." { <0-9> }
+string 				::= <double_quote> { <UTF-8_char> } <double_quote>
+quoted-list			::= <single-quote> list
+```
