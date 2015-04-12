@@ -74,7 +74,7 @@ atom 				::= identifier | data   						//	cdr or 3.14159 or "foobar" or 0xdeadbe
 identifier			::= primitive | symbol
 primitive 			::= "let"  | "fn"  | "cond"  | "cons"  |
 						"car"  | "cdr" | "delay" | "force" | 
-						"eval" | "eq?" | "quote" | "atom?"
+						"eval" | "eq?" | "quote" | "atom?" | "list"
 symbol 				::=	<ext_alpha_char> { <ext_alphanum_char> } 	//	These are the "ext": +-.*/<=>!?:$%_&~^
 
 data				::= <decimal_int>   |
